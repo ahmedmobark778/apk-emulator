@@ -103,7 +103,12 @@ say "settling ${SETTLE}s"
 sleep "$SETTLE"
 shot "01-first-screen"
 
+if { [ -z "$STEPS" ] || [ ! -f "$STEPS" ]; } && [ -f steps/default.json ]; then
+  STEPS=steps/default.json
+  say "using the default step list in the repo"
+fi
 if [ -n "$STEPS" ] && [ -f "$STEPS" ]; then
+  say "step list: $(jq -c '[.[] | .do] ' "$STEPS")"
   n="$(jq 'length' "$STEPS")"
   say "driving ${n} steps from $STEPS"
   for i in $(seq 0 $((n - 1))); do

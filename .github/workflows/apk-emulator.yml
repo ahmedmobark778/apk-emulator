@@ -121,8 +121,8 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
           script: |
-            if [ -n "$STEPS_INPUT" ]; then printf '%s' "$STEPS_INPUT" > steps.json; fi
-            export STEPS_JSON=steps.json
+            echo "steps input length: ${#STEPS_INPUT}"
+            if [ -n "$STEPS_INPUT" ]; then printf '%s' "$STEPS_INPUT" > steps.json; export STEPS_JSON=steps.json; fi
             bash ci/drive.sh
 
       - name: Keep the evidence
