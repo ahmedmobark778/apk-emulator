@@ -2,23 +2,31 @@ name: apk-emulator
 
 # Installs a real APK on a GitHub-hosted Android emulator, launches it, walks it
 # through a list of steps, and keeps a screenshot, the focused window and the
-# logcat of every step.
-#
-# Nothing secret is needed: the APK comes from a URL you pass in.
+# logcat of every step. No phone, nothing to install locally, nothing secret in
+# this repository: the APK comes from a public URL you pass in.
 #
 # Why this repository is public: GitHub-hosted runners are free and unmetered in
-# public repositories, and the arm64 runners are free here too. In a private
-# repository the same jobs spend the account's monthly minutes, and when those
-# are gone GitHub refuses to start the job at all ("recent account payments have
-# failed or your spending limit needs to be increased"). This repository holds no
-# code, key or address of the app it tests; it only downloads a public APK.
+# public repositories. In a private repository the same job spends the account's
+# monthly minutes, and once those are gone GitHub refuses to start the job at all
+# ("recent account payments have failed or your spending limit needs to be
+# increased"). Nothing here is app code: it downloads a public APK and runs it.
 #
-# Running an ARM-only APK on an x86_64 runner works because the Android 11+ (API
-# 30+) Google APIs x86_64 system images translate ARM instructions to x86 inside
-# the app's own process (Android Developers blog, "Run ARM apps on the Android
-# Emulator", 26 March 2020). The rest of the system stays native and
+# How an ARM-only APK runs on an x86_64 runner: the Android 11 (API 30) and
+# Android 12 (API 31) Google APIs x86_64 system images translate ARM instructions
+# to x86 inside the app's own process (Android Developers blog, "Run ARM apps on
+# the Android Emulator", 26 March 2020). The rest of the system stays native and
 # KVM-accelerated, so the boot is fast and only the app's ARM libraries are
-# translated. The arm64 job runs the same APK natively instead.
+# translated.
+#
+# Which API levels can do this, measured on this repo (build 100401, arm64-v8a +
+# armeabi-v7a APK):
+#   API 30  google_apis x86_64  abilist x86_64,x86,arm64-v8a,armeabi-v7a  installs,
+#           but the app did not reach the foreground within the window
+#   API 31  google_apis x86_64  abilist x86_64,arm64-v8a, native_bridge
+#           libndk_translation.so: installs, launches, renders   <- default
+#   API 33  google_apis x86_64  abilist x86_64 only, no native bridge:
+#           INSTALL_FAILED_NO_MATCHING_ABIS
+#   arm64 runner (ubuntu-24.04-arm): no /dev/kvm, so no emulator
 
 on:
   workflow_dispatch:
@@ -36,9 +44,13 @@ on:
         required: false
         default: ""
       settle_seconds:
-        description: "How long to wait after launch before the first screenshot"
+        description: "Seconds to wait after launch before the first screenshot"
         required: false
         default: "20"
+      api_level:
+        description: "Emulator API level (30 or 31 carry ARM translation)"
+        required: false
+        default: "31"
 
 permissions:
   contents: read
@@ -48,15 +60,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  x86-translated:
-    name: x86_64 API ${{ matrix.api }}, ARM translated
+  emulator:
+    name: API ${{ inputs.api_level }} x86_64, ARM translated
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [30, 31, 33]
     steps:
       - uses: actions/checkout@v4
 
@@ -79,9 +86,8 @@ jobs:
           echo "package=$(jq -r '.identity.package // ""' apk/info.json)" >> "$GITHUB_OUTPUT"
           echo "activity=$(jq -r '.main_activity // ""' apk/info.json)" >> "$GITHUB_OUTPUT"
           echo "version=$(jq -r '.identity.versionCode // ""' apk/info.json)" >> "$GITHUB_OUTPUT"
-          ABIS="$(jq -r '.abis | join(" ")' apk/info.json)"
-          echo "abis=$ABIS" >> "$GITHUB_OUTPUT"
-          echo "ABIs in this APK: ${ABIS:-none}"
+          echo "abis=$(jq -r '.abis | join(" ")' apk/info.json)" >> "$GITHUB_OUTPUT"
+          echo "ABIs in this APK: $(jq -r '.abis | join(" ")' apk/info.json)"
           if [ "$(jq -r '.verdict // "FAIL"' apk/info.json)" = "FAIL" ]; then
             echo "::error title=APK failed verification::See artifacts/verify.txt"
             exit 1
@@ -108,7 +114,7 @@ jobs:
           WAIT_SECONDS: ${{ inputs.settle_seconds }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: ${{ inputs.api_level }}
           arch: x86_64
           target: google_apis
           force-avd-creation: false
@@ -123,71 +129,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: x86-api${{ matrix.api }}-build${{ inputs.build || 'latest' }}
-          path: artifacts/
-          retention-days: 14
-          if-no-files-found: warn
-
-  arm-native:
-    name: arm64 runner, native ARM64 image
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download the APK
-        env:
-          APK_URL: ${{ inputs.apk_url }}
-        run: |
-          mkdir -p apk artifacts
-          curl -fL --retry 3 --retry-delay 2 -o apk/app.apk "$APK_URL"
-          ls -l apk/app.apk
-          sha256sum apk/app.apk | tee artifacts/apk.sha256
-
-      - name: Read the APK's package, activity and ABIs
-        id: verify
-        run: |
-          set +e
-          python3 tools/apk_verify.py apk/app.apk --json > apk/info.json
-          python3 tools/apk_verify.py apk/app.apk | tee artifacts/verify.txt
-          set -e
-          echo "package=$(jq -r '.identity.package // ""' apk/info.json)" >> "$GITHUB_OUTPUT"
-          echo "activity=$(jq -r '.main_activity // ""' apk/info.json)" >> "$GITHUB_OUTPUT"
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
-            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          ls -l /dev/kvm || echo "::warning title=No /dev/kvm on this runner::the arm64 emulator will be slow or will not boot"
-
-      - name: Boot, install, launch, walk the screens
-        env:
-          APK_PATH: apk/app.apk
-          APP_PACKAGE: ${{ steps.verify.outputs.package }}
-          APP_ACTIVITY: ${{ steps.verify.outputs.activity }}
-          STEPS_INPUT: ${{ inputs.steps_json }}
-          WAIT_SECONDS: ${{ inputs.settle_seconds }}
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          arch: arm64-v8a
-          target: google_apis
-          force-avd-creation: false
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
-          script: |
-            if [ -n "$STEPS_INPUT" ]; then printf '%s' "$STEPS_INPUT" > steps.json; fi
-            export STEPS_JSON=steps.json
-            bash ci/drive.sh
-
-      - name: Keep the evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: arm64-build${{ inputs.build || 'latest' }}
+          name: build${{ inputs.build || 'latest' }}-api${{ inputs.api_level }}
           path: artifacts/
           retention-days: 14
           if-no-files-found: warn

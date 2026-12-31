@@ -49,6 +49,8 @@ adb shell settings put global animator_duration_scale 0 >/dev/null 2>&1 || true
 adb shell input keyevent 82 >/dev/null 2>&1 || true
 adb shell svc power stayon true >/dev/null 2>&1 || true
 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+if [ -n "${RESOLUTION:-}" ]; then adb shell wm size "$RESOLUTION" >/dev/null 2>&1 || true; fi
+if [ -n "${DENSITY:-}" ]; then adb shell wm density "$DENSITY" >/dev/null 2>&1 || true; fi
 
 {
   echo "sdk: $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
@@ -56,6 +58,7 @@ adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
   echo "native_bridge: $(adb shell getprop ro.dalvik.vm.native.bridge | tr -d '\r')"
   echo "abi: $(adb shell getprop ro.product.cpu.abi | tr -d '\r')"
   echo "model: $(adb shell getprop ro.product.model | tr -d '\r')"
+  echo "screen: $(adb shell wm size | tr -d '\r' | tr '\n' ' ') density $(adb shell wm density | tr -d '\r' | tr '\n' ' ')"
 } | tee "$OUT/device.txt"
 
 shot() {
