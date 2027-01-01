@@ -13,10 +13,6 @@
   "ms": 2500
  },
  {
-  "do": "shot",
-  "name": "01-login-tab"
- },
- {
   "do": "swipe",
   "x1": 160,
   "y1": 560,
@@ -30,7 +26,7 @@
  },
  {
   "do": "shot",
-  "name": "02-scrolled"
+  "name": "01-form"
  },
  {
   "do": "tap",
@@ -43,7 +39,7 @@
  },
  {
   "do": "text",
-  "value": "emu1231d"
+  "value": "Factory Test"
  },
  {
   "do": "tap",
@@ -56,7 +52,20 @@
  },
  {
   "do": "text",
-  "value": "Emu1231dx"
+  "value": "fac1313"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 363
+ },
+ {
+  "do": "wait",
+  "ms": 900
+ },
+ {
+  "do": "text",
+  "value": "Factory123"
  },
  {
   "do": "key",
@@ -65,10 +74,6 @@
  {
   "do": "wait",
   "ms": 1500
- },
- {
-  "do": "shot",
-  "name": "03-filled"
  },
  {
   "do": "swipe",
@@ -84,20 +89,20 @@
  },
  {
   "do": "shot",
-  "name": "04-before-login"
+  "name": "02-filled"
  },
  {
   "do": "tap",
   "x": 160,
-  "y": 380
+  "y": 449
  },
  {
   "do": "wait",
-  "ms": 8000
+  "ms": 9000
  },
  {
   "do": "shot",
-  "name": "05-after-login"
+  "name": "03-after-register"
  },
  {
   "do": "tap",
@@ -110,26 +115,75 @@
  },
  {
   "do": "shot",
-  "name": "06-settings"
- },
- {
-  "do": "swipe",
-  "x1": 160,
-  "y1": 500,
-  "x2": 160,
-  "y2": 250,
-  "ms": 400
- },
- {
-  "do": "wait",
-  "ms": 1500
- },
- {
-  "do": "shot",
-  "name": "07-settings-scrolled"
+  "name": "04-drawer"
  },
  {
   "do": "dump",
-  "name": "07-settings-scrolled"
+  "name": "04-drawer"
+ },
+ {
+  "do": "tap",
+  "x": 32,
+  "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 2500
+ },
+ {
+  "do": "shot",
+  "name": "05-tab-connect"
+ },
+ {
+  "do": "tap",
+  "x": 96,
+  "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 2500
+ },
+ {
+  "do": "shot",
+  "name": "06-tab-python"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 2500
+ },
+ {
+  "do": "shot",
+  "name": "07-tab-chat"
+ },
+ {
+  "do": "tap",
+  "x": 224,
+  "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 2500
+ },
+ {
+  "do": "shot",
+  "name": "08-tab-profile"
+ },
+ {
+  "do": "tap",
+  "x": 288,
+  "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 2500
+ },
+ {
+  "do": "shot",
+  "name": "09-tab-admin"
  }
 ]
