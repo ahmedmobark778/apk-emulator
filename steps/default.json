@@ -68,14 +68,6 @@
   "ms": 9000
  },
  {
-  "do": "dump",
-  "name": "01-drawer-top"
- },
- {
-  "do": "shot",
-  "name": "01-drawer-top"
- },
- {
   "do": "swipe",
   "x1": 160,
   "y1": 520,
@@ -88,14 +80,6 @@
   "ms": 1500
  },
  {
-  "do": "dump",
-  "name": "02-drawer-mid"
- },
- {
-  "do": "shot",
-  "name": "02-drawer-mid"
- },
- {
   "do": "swipe",
   "x1": 160,
   "y1": 520,
@@ -106,30 +90,57 @@
  {
   "do": "wait",
   "ms": 1500
- },
- {
-  "do": "dump",
-  "name": "03-drawer-bot"
- },
- {
-  "do": "shot",
-  "name": "03-drawer-bot"
  },
  {
   "do": "tap",
   "x": 160,
+  "y": 330
+ },
+ {
+  "do": "wait",
+  "ms": 3000
+ },
+ {
+  "do": "shot",
+  "name": "01-config-list"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 250
+ },
+ {
+  "do": "wait",
+  "ms": 3000
+ },
+ {
+  "do": "shot",
+  "name": "02-picked"
+ },
+ {
+  "do": "tap",
+  "x": 96,
   "y": 610
+ },
+ {
+  "do": "wait",
+  "ms": 6000
+ },
+ {
+  "do": "shot",
+  "name": "03-chat-list"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 150
  },
  {
   "do": "wait",
   "ms": 5000
  },
  {
-  "do": "dump",
-  "name": "04-chat"
- },
- {
   "do": "shot",
-  "name": "04-chat"
+  "name": "04-conversation"
  }
 ]
