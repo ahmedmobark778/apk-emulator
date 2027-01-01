@@ -68,56 +68,6 @@
   "ms": 9000
  },
  {
-  "do": "swipe",
-  "x1": 160,
-  "y1": 520,
-  "x2": 160,
-  "y2": 260,
-  "ms": 500
- },
- {
-  "do": "wait",
-  "ms": 1500
- },
- {
-  "do": "swipe",
-  "x1": 160,
-  "y1": 520,
-  "x2": 160,
-  "y2": 260,
-  "ms": 500
- },
- {
-  "do": "wait",
-  "ms": 1500
- },
- {
-  "do": "tap",
-  "x": 160,
-  "y": 330
- },
- {
-  "do": "wait",
-  "ms": 3000
- },
- {
-  "do": "shot",
-  "name": "01-config-list"
- },
- {
-  "do": "tap",
-  "x": 160,
-  "y": 250
- },
- {
-  "do": "wait",
-  "ms": 3000
- },
- {
-  "do": "shot",
-  "name": "02-picked"
- },
- {
   "do": "tap",
   "x": 96,
   "y": 610
@@ -128,12 +78,32 @@
  },
  {
   "do": "shot",
-  "name": "03-chat-list"
+  "name": "01-chat-open"
  },
  {
   "do": "tap",
   "x": 160,
-  "y": 150
+  "y": 555
+ },
+ {
+  "do": "wait",
+  "ms": 1200
+ },
+ {
+  "do": "text",
+  "value": "test123"
+ },
+ {
+  "do": "wait",
+  "ms": 1500
+ },
+ {
+  "do": "shot",
+  "name": "02-typed"
+ },
+ {
+  "do": "key",
+  "value": 66
  },
  {
   "do": "wait",
@@ -141,6 +111,14 @@
  },
  {
   "do": "shot",
-  "name": "04-conversation"
+  "name": "03-after-send"
+ },
+ {
+  "do": "wait",
+  "ms": 5000
+ },
+ {
+  "do": "shot",
+  "name": "04-later"
  }
 ]
