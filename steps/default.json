@@ -1,7 +1,7 @@
 [
  {
   "do": "wait",
-  "ms": 9000
+  "ms": 6000
  },
  {
   "do": "tap",
@@ -10,70 +10,16 @@
  },
  {
   "do": "wait",
-  "ms": 2500
- },
- {
-  "do": "swipe",
-  "x1": 160,
-  "y1": 560,
-  "x2": 160,
-  "y2": 330,
-  "ms": 400
- },
- {
-  "do": "wait",
-  "ms": 1500
- },
- {
-  "do": "shot",
-  "name": "01-form"
+  "ms": 2000
  },
  {
   "do": "tap",
   "x": 160,
-  "y": 255
+  "y": 617
  },
  {
   "do": "wait",
-  "ms": 900
- },
- {
-  "do": "text",
-  "value": "Factory Test"
- },
- {
-  "do": "tap",
-  "x": 160,
-  "y": 309
- },
- {
-  "do": "wait",
-  "ms": 900
- },
- {
-  "do": "text",
-  "value": "fac1313"
- },
- {
-  "do": "tap",
-  "x": 160,
-  "y": 363
- },
- {
-  "do": "wait",
-  "ms": 900
- },
- {
-  "do": "text",
-  "value": "Factory123"
- },
- {
-  "do": "key",
-  "value": 4
- },
- {
-  "do": "wait",
-  "ms": 1500
+  "ms": 3500
  },
  {
   "do": "swipe",
@@ -89,7 +35,70 @@
  },
  {
   "do": "shot",
-  "name": "02-filled"
+  "name": "03-register"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 255
+ },
+ {
+  "do": "wait",
+  "ms": 800
+ },
+ {
+  "do": "text",
+  "value": "Factory Test"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 309
+ },
+ {
+  "do": "wait",
+  "ms": 800
+ },
+ {
+  "do": "text",
+  "value": "fx1328"
+ },
+ {
+  "do": "tap",
+  "x": 160,
+  "y": 363
+ },
+ {
+  "do": "wait",
+  "ms": 800
+ },
+ {
+  "do": "text",
+  "value": "Factory123"
+ },
+ {
+  "do": "key",
+  "value": 4
+ },
+ {
+  "do": "wait",
+  "ms": 1500
+ },
+ {
+  "do": "shot",
+  "name": "05-filled"
+ },
+ {
+  "do": "swipe",
+  "x1": 160,
+  "y1": 560,
+  "x2": 160,
+  "y2": 330,
+  "ms": 400
+ },
+ {
+  "do": "wait",
+  "ms": 1200
  },
  {
   "do": "tap",
@@ -98,11 +107,11 @@
  },
  {
   "do": "wait",
-  "ms": 9000
+  "ms": 8000
  },
  {
   "do": "shot",
-  "name": "03-after-register"
+  "name": "06-after-register"
  },
  {
   "do": "tap",
@@ -115,11 +124,11 @@
  },
  {
   "do": "shot",
-  "name": "04-drawer"
+  "name": "07-drawer"
  },
  {
   "do": "dump",
-  "name": "04-drawer"
+  "name": "07-drawer"
  },
  {
   "do": "tap",
@@ -132,7 +141,7 @@
  },
  {
   "do": "shot",
-  "name": "05-tab-connect"
+  "name": "08-tab-connect"
  },
  {
   "do": "tap",
@@ -145,7 +154,7 @@
  },
  {
   "do": "shot",
-  "name": "06-tab-python"
+  "name": "09-tab-python"
  },
  {
   "do": "tap",
@@ -158,7 +167,7 @@
  },
  {
   "do": "shot",
-  "name": "07-tab-chat"
+  "name": "10-tab-chat"
  },
  {
   "do": "tap",
@@ -171,19 +180,6 @@
  },
  {
   "do": "shot",
-  "name": "08-tab-profile"
- },
- {
-  "do": "tap",
-  "x": 288,
-  "y": 610
- },
- {
-  "do": "wait",
-  "ms": 2500
- },
- {
-  "do": "shot",
-  "name": "09-tab-admin"
+  "name": "11-tab-profile"
  }
 ]
