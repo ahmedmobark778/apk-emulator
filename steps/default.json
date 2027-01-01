@@ -1,7 +1,7 @@
 [
  {
   "do": "wait",
-  "ms": 6000
+  "ms": 9000
  },
  {
   "do": "tap",
@@ -10,16 +10,11 @@
  },
  {
   "do": "wait",
-  "ms": 2000
+  "ms": 2500
  },
  {
-  "do": "tap",
-  "x": 160,
-  "y": 617
- },
- {
-  "do": "wait",
-  "ms": 3500
+  "do": "shot",
+  "name": "01-login-tab"
  },
  {
   "do": "swipe",
@@ -31,11 +26,11 @@
  },
  {
   "do": "wait",
-  "ms": 1200
+  "ms": 1500
  },
  {
   "do": "shot",
-  "name": "03-register"
+  "name": "02-scrolled"
  },
  {
   "do": "tap",
@@ -44,20 +39,7 @@
  },
  {
   "do": "wait",
-  "ms": 800
- },
- {
-  "do": "text",
-  "value": "Emu Dec31"
- },
- {
-  "do": "tap",
-  "x": 160,
-  "y": 309
- },
- {
-  "do": "wait",
-  "ms": 800
+  "ms": 900
  },
  {
   "do": "text",
@@ -66,11 +48,11 @@
  {
   "do": "tap",
   "x": 160,
-  "y": 363
+  "y": 309
  },
  {
   "do": "wait",
-  "ms": 800
+  "ms": 900
  },
  {
   "do": "text",
@@ -86,7 +68,7 @@
  },
  {
   "do": "shot",
-  "name": "05-filled"
+  "name": "03-filled"
  },
  {
   "do": "swipe",
@@ -101,74 +83,26 @@
   "ms": 1200
  },
  {
-  "do": "tap",
-  "x": 160,
-  "y": 449
- },
- {
-  "do": "wait",
-  "ms": 7000
- },
- {
   "do": "shot",
-  "name": "06-after-register"
- },
- {
-  "do": "tap",
-  "x": 32,
-  "y": 610
- },
- {
-  "do": "wait",
-  "ms": 2500
- },
- {
-  "do": "shot",
-  "name": "07-nav-1"
- },
- {
-  "do": "tap",
-  "x": 96,
-  "y": 610
- },
- {
-  "do": "wait",
-  "ms": 2500
- },
- {
-  "do": "shot",
-  "name": "08-nav-2"
+  "name": "04-before-login"
  },
  {
   "do": "tap",
   "x": 160,
-  "y": 610
+  "y": 380
  },
  {
   "do": "wait",
-  "ms": 2500
+  "ms": 8000
  },
  {
   "do": "shot",
-  "name": "09-nav-3"
- },
- {
-  "do": "tap",
-  "x": 224,
-  "y": 610
- },
- {
-  "do": "wait",
-  "ms": 2500
- },
- {
-  "do": "shot",
-  "name": "10-nav-4"
+  "name": "05-after-login"
  },
  {
   "do": "tap",
   "x": 288,
-  "y": 610
+  "y": 45
  },
  {
   "do": "wait",
@@ -176,6 +110,26 @@
  },
  {
   "do": "shot",
-  "name": "11-nav-5"
+  "name": "06-settings"
+ },
+ {
+  "do": "swipe",
+  "x1": 160,
+  "y1": 500,
+  "x2": 160,
+  "y2": 250,
+  "ms": 400
+ },
+ {
+  "do": "wait",
+  "ms": 1500
+ },
+ {
+  "do": "shot",
+  "name": "07-settings-scrolled"
+ },
+ {
+  "do": "dump",
+  "name": "07-settings-scrolled"
  }
 ]
